@@ -1,0 +1,33 @@
+{
+ "about": "The collections of the PrompTugal.news Library. A collection is a shelf: its prefix starts every call number on it. Each is open (taking items), frozen (kept unchanged, checked by sha256) or external (held in another repository, read only).",
+ "collections": [
+  {
+   "id": "ws26",
+   "prefix": "WS26",
+   "title": "Web Summit Lisbon 2026",
+   "status": "frozen",
+   "held_in": {
+    "repository": "PrompTugal/PrompTugal__News__Library__WebSumit-Edition",
+    "commit": "eebf3e74ad35b2ea8c5e92e5b119735483189fbf",
+    "file": "catalogue/ws26.json",
+    "sha256": "83f215fccdc068599d27ceff683860522d65192a24ebf6b55560d99145192424"
+   },
+   "rule": "The Library's first collection, kept unchanged in the Web Summit edition repository (renamed by Dinis on 3 December 2026), read only. Not copied here; read it there and check its sha256.",
+   "opened": "2026-11-18",
+   "keeper": "library.b@PrompTugal.dinis"
+  },
+  {
+   "id": "pt",
+   "prefix": "PT",
+   "title": "Portugal sources",
+   "status": "open",
+   "file": "catalogue/pt.json",
+   "scope": "Every Portugal source PrompTugal may copy, region by region: each item with its URL, read date, sha256, text where the licence allows, a screenshot reference and its licence. A source holds items only once cl-6.rights rules its terms allow copying and distribution.",
+   "about": [
+    "place:portugal"
+   ],
+   "opened": "2026-12-03",
+   "keeper": "cl-6.library@PrompTugal.dinis"
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "collection": "pt",
+ "prefix": "PT",
+ "next_seq": 1,
+ "rule": "Portugal sources, region by region. A source is here only if PrompTugal reads it (the Editor's read list); it holds items only once cl-6.rights rules, under the licence rule of 3 December 2026 (cl-6.decisions fef7820: we use a source only if its terms allow copying and distribution; \"If a website says we can't, we don't\"), that its terms allow copying and distribution. Each item will carry its URL, read date, sha256 of what was read, its text only where the licence allows redistribution (with the licence and attribution beside it), a screenshot reference (never the screenshot), and its licence. Raw material stays in vaults. Sources we do not read are not listed.",
+ "item_shape": {
+  "url": "https URL of the item",
+  "read_at": "UTC time it was read",
+  "sha256": "sha256 of the bytes read",
+  "text": "only where the licence allows redistribution; otherwise absent",
+  "text_licence": "licence of the text, with a link",
+  "attribution": "as the licence asks",
+  "screenshot": "a reference into a vault (never the image)",
+  "licence": "the source's terms, with a link and the cl-6.rights ruling"
+ },
+ "fed_by": {
+  "editor_read_list": {
+   "repository": "PrompTugal/PrompTugal__Agent__Editor",
+   "path": "site/factory/dinis-cruz/account-f/lets/sources-we-read.json",
+   "commit": "af0ce32ca213491a9283524f919837a632a139b9",
+   "sha256": "47a8b3df8d35d55996d44f63d94dd312f8be34ffa5e8184a655adee072c5ac7b",
+   "generated": "2026-12-03T00:40Z",
+   "read_at": "2026-12-03T01:46Z"
+  },
+  "rights": "cl-6.rights: re-ruling every source under the licence rule (in progress on 3 December 2026)",
+  "pipeline": "cl-6.collection: items, when a source is cleared"
+ },
+ "may_copy_values": {
+  "pending": "cl-6.rights has not yet ruled under the licence rule; nothing is copied",
+  "yes": "terms allow copying and distribution; items may carry text",
+  "no": "terms do not allow it; the source leaves this collection"
+ },
+ "regions": [
+  {
+   "region": "Norte",
+   "towns": [
+    {
+     "town": "braga",
+     "sources": [
+      {
+       "name": "Startup Braga",
+       "host": "www.startupbraga.com",
+       "type": "startup_hub",
+       "route": "none",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (no_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Câmara Municipal de Braga",
+       "host": "www.cm-braga.pt",
+       "type": "council",
+       "route": "rss",
+       "editor_ruling": "B (non-profit public use with source named: pointers and facts with credit only); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B)",
+       "credit": "Source: cm-braga.pt (pointers and facts only; more only on pages marked free)",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    },
+    {
+     "town": "porto",
+     "sources": [
+      {
+       "name": "INESC TEC",
+       "host": "www.inesctec.pt",
+       "type": "research",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (sitemap_dates_unusable)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "UPTEC",
+       "host": "uptec.up.pt",
+       "type": "startup_hub",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (sitemap_dates_unusable)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Porto Digital",
+       "host": "portodigital.pt",
+       "type": "agency",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (sitemap_only)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Câmara Municipal do Porto",
+       "host": "www.porto.pt",
+       "type": "council",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Fraunhofer Portugal AICOS",
+       "host": "www.fraunhofer.pt",
+       "type": "research",
+       "route": "none",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (no_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "CCDR Norte",
+       "host": "www.ccdr-n.pt",
+       "type": "regional_body",
+       "route": "none",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (no_feed)",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Centro",
+   "towns": [
+    {
+     "town": "aveiro",
+     "sources": [
+      {
+       "name": "Universidade de Aveiro",
+       "host": "www.ua.pt",
+       "type": "university",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (sitemap_only)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Instituto de Telecomunicações",
+       "host": "www.it.pt",
+       "type": "research",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (sitemap_dates_unusable)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Câmara Municipal de Aveiro",
+       "host": "www.cm-aveiro.pt",
+       "type": "council",
+       "route": "none",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (no_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Parque de Ciência e Inovação",
+       "host": "www.pci.pt",
+       "type": "startup_hub",
+       "route": "none",
+       "editor_ruling": "B+ (journalistic use with \"Source: pci.pt\"); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (no_feed)",
+       "credit": "Source: pci.pt",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    },
+    {
+     "town": "coimbra",
+     "sources": [
+      {
+       "name": "Instituto Pedro Nunes",
+       "host": "www.ipn.pt",
+       "type": "startup_hub",
+       "route": "rss",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (usable_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Politécnico de Coimbra",
+       "host": "www.ipc.pt",
+       "type": "university",
+       "route": "rss (paged back through the year)",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Lisboa e Vale do Tejo",
+   "towns": [
+    {
+     "town": "lisboa",
+     "sources": [
+      {
+       "name": "Universidade de Lisboa",
+       "host": "www.ulisboa.pt",
+       "type": "university",
+       "route": "rss",
+       "editor_ruling": "B+ (journalistic use, credit www.ulisboa.pt; crawl-delay 10 s); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B+)",
+       "credit": "Source: www.ulisboa.pt (crawl-delay 10 s)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Unicorn Factory Lisboa",
+       "host": "unicornfactorylisboa.com",
+       "type": "startup_hub",
+       "route": "sitemap",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Fundação Champalimaud",
+       "host": "www.fchampalimaud.org",
+       "type": "research",
+       "route": "rss",
+       "editor_ruling": "not ruled yet",
+       "editor_note": "readable, but no route to items yet (usable_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "CCDR LVT",
+       "host": "www.ccdr-lvt.pt",
+       "type": "regional_body",
+       "route": "rss (paged back through the year)",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Alentejo",
+   "towns": [
+    {
+     "town": "evora",
+     "sources": [
+      {
+       "name": "Universidade de Évora",
+       "host": "www.uevora.pt",
+       "type": "university",
+       "route": "none",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (no_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "Câmara Municipal de Évora",
+       "host": "www.cm-evora.pt",
+       "type": "council",
+       "route": "rss (paged back through the year)",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "PACT Parque do Alentejo de Ciência e Tecnologia",
+       "host": "www.pact.pt",
+       "type": "startup_hub",
+       "route": "none",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable, but no route to items yet (usable_feed)",
+       "may_copy": "pending",
+       "items": []
+      },
+      {
+       "name": "CCDR Alentejo",
+       "host": "www.ccdr-a.gov.pt",
+       "type": "regional_body",
+       "route": "rss (paged back through the year)",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Algarve",
+   "towns": [
+    {
+     "town": "faro",
+     "sources": [
+      {
+       "name": "CCDR Algarve",
+       "host": "www.ccdr-alg.pt",
+       "type": "regional_body",
+       "route": "rss",
+       "editor_ruling": "B; cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "readable: titles and facts as pointers (class B;)",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    },
+    {
+     "town": "loule",
+     "sources": [
+      {
+       "name": "NERA Associação Empresarial da Região do Algarve",
+       "host": "www.nera.pt",
+       "type": "business_association",
+       "route": "rss (paged back through the year)",
+       "editor_ruling": "B (events); cl-6.rights c91d80b (batch 1), b1ad44c and 9bffe52 (batch 2), PrompTugal__Agent__Rights (2 Dec 2026; not legal advice)",
+       "editor_note": "outlet-style (cl-6.rights, 3 Dec): link, date and name only, no headline text",
+       "may_copy": "pending",
+       "items": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "open_sources": [
+  {
+   "name": "Wikidata",
+   "host": "query.wikidata.org",
+   "editor_ruling": "CC0 (class A)",
+   "editor_status": "CLOSED for SPARQL: query.wikidata.org robots.txt disallows /sparql for * (cl-6.rights 1f8e715). Inside robots: Wikidata dumps (CC0). All earlier SPARQL results (Editor first pass, reader run 1) are outside our rule and not used.",
+   "may_copy": "pending",
+   "items": []
+  },
+  {
+   "name": "dados.gov.pt",
+   "host": "dados.gov.pt",
+   "editor_ruling": "per dataset, open licences only (class A)",
+   "editor_status": "PENDING: robots.txt answered 500 on 3 Dec, treated as a complete disallow until it answers 200 or 404 (RFC 9309); retry robots once a day; the 2 Dec API reads are pending, not used",
+   "may_copy": "pending",
+   "items": []
+  },
+  {
+   "name": "Wikipedia (pt, en)",
+   "host": "pt.wikipedia.org, en.wikipedia.org",
+   "editor_ruling": "CC BY-SA 4.0 (class A)",
+   "editor_status": "PENDING: robots.txt * group disallows /w/ and /api/ (cl-6.scout.algarve, 3 Dec, Reader 4c19c98); the reader used /w/api.php; held until cl-6.rights rules; the 13 answers kept are not used",
+   "may_copy": "pending",
+   "items": []
+  }
+ ],
+ "items": [],
+ "missing": [
+  {
+   "what": "No Portugal source is yet cleared to copy under the licence rule",
+   "note": "Every source below is pending cl-6.rights' re-ruling of 3 December 2026. Until a source is ruled yes, this collection holds its record only, no items and no text."
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-03",
+   "by": "cl-6.library@PrompTugal.dinis",
+   "what": "Opened from the Editor's read list (Editor af0ce32): 24 official sources in 5 regions and 3 open sources, all pending cl-6.rights under the licence rule; no items. Headline text from class B hosts is not copied (security's condition on P53)."
+  }
+ ]
+}
