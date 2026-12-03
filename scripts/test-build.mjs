@@ -1,5 +1,5 @@
 // Tests for scripts/build.mjs. Each case starts from a fresh copy of the real catalogue. Nothing is written to disk.
-import { load, check, data, pages, build, PATHS } from './build.mjs';
+import { load, check, data, pages, build, PATHS, checkVaultRef } from './build.mjs';
 
 const real = JSON.stringify(load('.'));
 const fresh = () => JSON.parse(real);
@@ -21,6 +21,11 @@ const cases = [
   ['a line break in a source name fails', () => { const c = fresh(); c.open.pt.open_sources[0].name = 'a\nb'; return has(check(c), 'line break'); }],
   ['markup in a source name is escaped on the page', () => { const c = fresh(); c.open.pt.open_sources[0].name = '<script>x</script>'; const h = pages(c)[PATHS.page('pt')]; return !h.includes('<script>') && h.includes('&lt;script&gt;'); }],
   ['the manifest holds a sha256 for every other file', () => { const f = build('.', null).files; const m = JSON.parse(f['manifest.json']).files; return Object.keys(f).length === Object.keys(m).length + 1 && Object.values(m).every((h) => /^[0-9a-f]{64}$/.test(h)); }],
+  ['a vault reference by source id passes', () => { const h = 'a'.repeat(64); return checkVaultRef('x', { vault: null, path: `pt/cm-braga/2026-12-03/${h}.png`, sha256: h }, 'pt').length === 0; }],
+  ['a vault reference with a host in the path fails', () => { const h = 'a'.repeat(64); return checkVaultRef('x', { vault: null, path: `pt/www.cm-braga.pt/2026-12-03/${h}.png`, sha256: h }, 'pt').some((p) => p.includes('source id not host')); }],
+  ['a vault reference whose path sha256 differs fails', () => { const h = 'a'.repeat(64); return checkVaultRef('x', { vault: null, path: `pt/cm-braga/2026-12-03/${'b'.repeat(64)}.png`, sha256: h }, 'pt').some((p) => p.includes('differs')); }],
+  ['an upper-case sha256 fails', () => { const h = 'A'.repeat(64); return checkVaultRef('x', { vault: null, path: `pt/cm-braga/2026-12-03/${h}.png`, sha256: h }, 'pt').length > 0; }],
+  ['a bad screenshot reference on a cleared item fails the check', () => { const c = fresh(); const s = c.open.pt.open_sources[0]; s.may_copy = 'yes'; s.items = [{ screenshot: { vault: null, path: 'pt/query.wikidata.org/x.png', sha256: 'x' } }]; return has(check(c), 'item 0 screenshot'); }],
 ];
 let failed = 0;
 for (const [name, ok] of cases) { const good = ok(); if (!good) failed++; console.log(`${good ? 'ok  ' : 'FAIL'} ${name}`); }

@@ -22,6 +22,8 @@ An item is one thing read from a source:
 ## Vault references (where raw material goes)
 Raw material never enters git. It goes into an sgit vault whose keys are held by its custodians (cl-6.maestro and cl-6.vault); the Library never holds a vault key. The catalogue records only a pointer:
 
-    { "vault": "<vault id, as cl-6.vault publishes it>", "path": "<collection>/<source host>/<YYYY-MM-DD>/<sha256>.<ext>", "sha256": "<64 hex>" }
+    { "vault": null, "path": "<collection>/<source_id>/<YYYY-MM-DD>/<sha256>.<ext>", "sha256": "<64 lowercase hex>" }
 
-So anyone with the vault can fetch the bytes and check them against the catalogue, and anyone without it can still see what was read, when, and under which licence. Which vault, and its path layout, are for cl-6.vault to confirm (PROPOSED here). Do-not-read (OUT) hosts and class B hosts are never copied raw, even into a vault (cl-6.security's conditions on P53).
+So anyone with the vault can fetch the bytes and check them against the catalogue, and anyone without it can still see what was read, when, and under which licence.
+
+cl-6.vault, 3 December 2026, about 02:56 UTC: no vault exists yet for the Library; cl-6.vault will create one (purpose "the library: PT raw material and screenshots") and send its id. Until then `vault` is null. Every vault is public and listed, so it holds only material whose terms allow copying. The path uses the source id from the Editor's published read-side list (PrompTugal__Agent__Editor lets/sources-we-read.json @209aa2f), never the host, because a host can be a person's own site. `sha256` is 64 lowercase hex of the stored bytes; `ext` is lowercase. `scripts/build.mjs` checks this shape. Do-not-read (OUT) hosts and class B hosts are never copied raw, even into a vault (cl-6.security's conditions on P53).

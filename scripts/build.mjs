@@ -57,8 +57,28 @@ export function check({ collections, open }) {
     if (c.file) {
       const d = open[c.id];
       if (!d || d.collection !== c.id) problems.push(`${w}: ${c.file} does not name collection ${c.id}`);
-      else problems.push(...checkSources(c.id, d, text));
+      else {
+        problems.push(...checkSources(c.id, d, text));
+        for (const { s } of flatSources(d)) for (const [n, it] of (Array.isArray(s.items) ? s.items : []).entries()) for (const k of ['screenshot', 'raw']) problems.push(...checkVaultRef(`${c.id} source ${s.host} item ${n} ${k}`, it?.[k], c.id));
+      }
     }
+  }
+  return problems;
+}
+
+// A pointer into a vault (docs/catalogue.md, cl-6.vault 3 Dec 2026): vault id or null, path
+// <collection>/<source_id>/<YYYY-MM-DD>/<sha256>.<ext> with the same lowercase sha256, never a host.
+export function checkVaultRef(where, ref, collection) {
+  const problems = [];
+  if (ref === undefined) return problems;
+  if (!ref || typeof ref !== 'object') return [`${where}: must be a vault reference`];
+  if (ref.vault !== null && !(typeof ref.vault === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(ref.vault))) problems.push(`${where}: vault must be null or an id`);
+  if (!HEX64.test(ref.sha256 || '')) problems.push(`${where}: sha256 must be 64 lowercase hex`);
+  const m = /^([a-z0-9]+)\/([a-z0-9_-]+)\/(\d{4}-\d{2}-\d{2})\/([0-9a-f]{64})\.([a-z0-9]{1,8})$/.exec(ref.path || '');
+  if (!m) problems.push(`${where}: path must be <collection>/<source_id>/<YYYY-MM-DD>/<sha256>.<ext>, source id not host`);
+  else {
+    if (m[1] !== collection) problems.push(`${where}: path collection is not ${collection}`);
+    if (m[4] !== ref.sha256) problems.push(`${where}: path sha256 differs from sha256`);
   }
   return problems;
 }
