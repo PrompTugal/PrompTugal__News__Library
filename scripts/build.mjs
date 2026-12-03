@@ -4,7 +4,7 @@
 // Usage: node scripts/build.mjs [outDir]   (default: site). Exits 1 on any problem, and then writes nothing.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { checkSources } from './pt-sources.mjs';
 
 export const PATHS = {
@@ -117,7 +117,7 @@ export function data({ collections, open }) {
 }
 
 const page = (title, body) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#222;background:#fff}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #ddd;vertical-align:top}
@@ -152,6 +152,8 @@ export function build(root = '.', outDir = 'site') {
   const manifest = Object.fromEntries(Object.keys(files).sort().map((p) => [p, createHash('sha256').update(files[p]).digest('hex')]));
   files['manifest.json'] = `${JSON.stringify({ schema: 'library.manifest/1', files: manifest }, null, 1)}\n`;
   if (outDir) {
+    const rel = relative(resolve(root), resolve(root, outDir));
+    if (!rel || rel.startsWith('..') || isAbsolute(rel) || ['catalogue', 'scripts', 'docs', '.git', '.github'].includes(rel.split(/[\\/]/)[0])) return { problems: [`outDir ${outDir}: must be a new folder inside the repository, not ${rel || 'the repository itself'}`], files: {} };
     rmSync(resolve(root, outDir), { recursive: true, force: true });
     for (const [p, v] of Object.entries(files)) { const f = resolve(root, outDir, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, v); }
   }

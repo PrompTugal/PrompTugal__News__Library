@@ -26,6 +26,8 @@ const cases = [
   ['a vault reference whose path sha256 differs fails', () => { const h = 'a'.repeat(64); return checkVaultRef('x', { vault: null, path: `pt/cm-braga/2026-12-03/${'b'.repeat(64)}.png`, sha256: h }, 'pt').some((p) => p.includes('differs')); }],
   ['an upper-case sha256 fails', () => { const h = 'A'.repeat(64); return checkVaultRef('x', { vault: null, path: `pt/cm-braga/2026-12-03/${h}.png`, sha256: h }, 'pt').length > 0; }],
   ['a bad screenshot reference on a cleared item fails the check', () => { const c = fresh(); const s = c.open.pt.open_sources[0]; s.may_copy = 'yes'; s.items = [{ screenshot: { vault: null, path: 'pt/query.wikidata.org/x.png', sha256: 'x' } }]; return has(check(c), 'item 0 screenshot'); }],
+  ['an outDir outside the repository is refused', () => ['..', '/tmp/x', '../elsewhere', '.', 'catalogue', 'scripts/out'].every((o) => build('.', o).problems.some((p) => p.includes('must be a new folder inside the repository')))],
+  ['every page carries the Content-Security-Policy', () => { const f = build('.', null).files; return Object.keys(f).filter((p) => p.endsWith('.html')).every((p) => f[p].includes(`content="default-src 'none'; style-src 'unsafe-inline'"`)); }],
 ];
 let failed = 0;
 for (const [name, ok] of cases) { const good = ok(); if (!good) failed++; console.log(`${good ? 'ok  ' : 'FAIL'} ${name}`); }

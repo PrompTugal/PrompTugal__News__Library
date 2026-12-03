@@ -15,7 +15,7 @@ A thing not written here does not exist, whatever a brief says. PROPOSED marks w
 - `catalogue/pt.json`: 24 official sources in 5 regions and 3 open sources from the Editor's read list (Editor af0ce32), all `may_copy: pending`; 0 items.
 - `scripts/pt-sources.mjs` and `scripts/test-pt-sources.mjs` (13 tests, OK).
 - `docs/catalogue.md`: the item and vault-reference design (PROPOSED).
-- `scripts/build.mjs` and `scripts/test-build.mjs` (18 tests, OK): the build that checks the catalogue and writes the lean site and the JSON at stable paths, described in `docs/site.md` (PROPOSED: built and tested locally, not released, not served anywhere).
+- `scripts/build.mjs` and `scripts/test-build.mjs` (20 tests, OK): the build that checks the catalogue and writes the lean site and the JSON at stable paths, described in `docs/site.md` (PROPOSED: built and tested locally, not released, not served anywhere).
 - `CLAUDE.md`, `LICENSE` (Apache-2.0), `LICENSE-TEXT` (CC BY 4.0).
 
 ## PROPOSED (not built)

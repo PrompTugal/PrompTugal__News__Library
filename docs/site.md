@@ -1,6 +1,6 @@
 # The lean site and its stable JSON paths
 
-PROPOSED, 3 December 2026, cl-6.library@PrompTugal.dinis. Built by `scripts/build.mjs` from `catalogue/`; tested by `scripts/test-build.mjs` (18 tests). Not yet released: release waits on this repository's gates (cl-6.security, cl-6.infra).
+PROPOSED, 3 December 2026, cl-6.library@PrompTugal.dinis. Built by `scripts/build.mjs` from `catalogue/`; tested by `scripts/test-build.mjs` (20 tests). Not yet released: release waits on this repository's gates (cl-6.security, cl-6.infra).
 
 `node scripts/build.mjs [outDir]` checks the catalogue and writes the site (default `site/`, not kept in git). On any problem it prints them, writes nothing and exits 1. Nothing is fetched: a collection held in another repository (WS26) is listed with its pointer and sha256 only.
 
