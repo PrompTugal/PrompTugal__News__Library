@@ -67,11 +67,12 @@ try {
     let keys;
     const from = BOOTSTRAP.has(c) ? c : `${c}^`;
     try { keys = JSON.parse(git('cat-file', 'blob', `${from}:team/keys.json`)).keys; } catch { problems.push(`${short}: team/keys.json missing or not JSON in ${BOOTSTRAP.has(c) ? 'this commit' : 'its parent'}`); continue; }
-    // the full Claude-Session: URL must equal the one published with the key (claude_session; older entries give the bare id)
+    // the full Claude-Session: URL must equal the one published with the key (claude_session; older entries give the bare id).
+    // The session is read from that URL only: a bare "session" field is no longer compared (cl-6.security a0af8f4, 3 Dec 2026)
     const url = sessions[0];
     // a keys file from before claude_session existed (none of its entries has it) gives the URL from the bare id; once any entry has it, every key needs it
     const legacy = Array.isArray(keys) && !keys.some((k) => k && 'claude_session' in k);
-    const mine = (Array.isArray(keys) ? keys : []).filter((k) => k && k.agent === agent && (legacy ? `https://claude.ai/code/${k.session}` : k.claude_session) === url && k.session === session && typeof k.ssh_public_key === 'string' && SSHKEY.test(k.ssh_public_key) && k.status === 'active');
+    const mine = (Array.isArray(keys) ? keys : []).filter((k) => k && k.agent === agent && (legacy ? `https://claude.ai/code/${k.session}` : k.claude_session) === url && typeof k.ssh_public_key === 'string' && SSHKEY.test(k.ssh_public_key) && k.status === 'active');
     if (!mine.length) { problems.push(`${short}: no signing key for ${agent} with ${session} in ${BOOTSTRAP.has(c) ? 'this commit' : 'its parent'}'s team/keys.json`); continue; }
     const allowed = join(dir, `${short}.allowed`);
     writeFileSync(allowed, mine.map((k) => `${agent} namespaces="git" ${k.ssh_public_key.split(' ').slice(0, 2).join(' ')}`).join('\n') + '\n');

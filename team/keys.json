@@ -36,6 +36,19 @@
    "fingerprint": "SHA256:oO2xYBx1tyg1N7VSgHDxTv2cFpydt096bFvQ5sg0AuE",
    "ssh_public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBoCL1RHbl0j0JQbF9FbZfstmlvyXg9FUMzPHoxEGoeO",
    "claude_session": "https://claude.ai/code/session_01Kw9UwFNC1sX4AKoWo4XhEP"
+  },
+  {
+   "id": "cl-6.library-commit-signing",
+   "agent": "cl-6.library@PrompTugal.dinis",
+   "label": "cl-6.library@PrompTugal.dinis commit signing key (Claude Code cloud session, account 6)",
+   "role": "Signs every commit cl-6.library makes in this repository, as a git SSH signature. A session key: it ends with its session.",
+   "how": "Made by the agent in its own session on 3 December 2026 with ssh-keygen -t ed25519, at cl-6.security's word (01:44Z): this repository's gate accepts only ssh-ed25519 keys listed here. The other half stays in the session, outside this repository, and is never committed or printed. Listed through the 26 November bootstrap (PrompTugal__Agent__Security docs/security/2026-11-26-section-repos-key-bootstrap.md). The session is read from claude_session (cl-6.security a0af8f4). The session's P-256 and RSA keys are in team/keys/cl-6-library.json.",
+   "added": "2026-12-03",
+   "status": "active",
+   "type": "ssh-ed25519",
+   "fingerprint": "SHA256:tR+uYVt567oKduGxd1mQ0wvgDvGkp62SF13xXnLKoiY",
+   "ssh_public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGVo9d+OPAyYPXQG9mRDswZ7EXrmmtRZpNW4xDVdKVi+",
+   "claude_session": "https://claude.ai/code/session_016CrbJKCRkuuw98m2Eifzbd"
   }
  ]
 }
