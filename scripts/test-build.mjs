@@ -1,5 +1,8 @@
 // Tests for scripts/build.mjs. Each case starts from a fresh copy of the real catalogue. Nothing is written to disk.
-import { load, check, data, pages, build, PATHS, checkVaultRef } from './build.mjs';
+import { load, check, data, pages, build, PATHS, checkVaultRef, OWNED } from './build.mjs';
+import { mkdtempSync, cpSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 
 const real = JSON.stringify(load('.'));
 const fresh = () => JSON.parse(real);
@@ -28,6 +31,8 @@ const cases = [
   ['a bad screenshot reference on a cleared item fails the check', () => { const c = fresh(); const s = c.open.pt.open_sources[0]; s.may_copy = 'yes'; s.items = [{ screenshot: { vault: null, path: 'pt/query.wikidata.org/x.png', sha256: 'x' } }]; return has(check(c), 'item 0 screenshot'); }],
   ['an outDir outside the repository is refused', () => ['..', '/tmp/x', '../elsewhere', '.', 'catalogue', 'scripts/out'].every((o) => build('.', o).problems.some((p) => p.includes('must be a new folder inside the repository')))],
   ['every page carries the Content-Security-Policy', () => { const f = build('.', null).files; return Object.keys(f).filter((p) => p.endsWith('.html')).every((p) => f[p].includes(`content="default-src 'none'; style-src 'unsafe-inline'"`)); }],
+  ['the build writes only under the names it owns', () => { const f = build('.', null).files; return Object.keys(f).every((p) => OWNED.includes(p.split('/')[0])); }],
+  ['a build into site/ leaves site/keys/ untouched', () => { const d = mkdtempSync(join(tmpdir(), 'lib-')); cpSync('catalogue', join(d, 'catalogue'), { recursive: true }); mkdirSync(join(d, 'site/keys'), { recursive: true }); writeFileSync(join(d, 'site/keys/x.json'), '{}'); const r = build(d, 'site'); const kept = existsSync(join(d, 'site/keys/x.json')) && existsSync(join(d, 'site/index.html')); rmSync(d, { recursive: true, force: true }); return r.problems.length === 0 && kept; }],
 ];
 let failed = 0;
 for (const [name, ok] of cases) { const good = ok(); if (!good) failed++; console.log(`${good ? 'ok  ' : 'FAIL'} ${name}`); }

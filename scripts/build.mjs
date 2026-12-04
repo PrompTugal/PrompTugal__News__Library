@@ -143,6 +143,9 @@ ${srows}
   return out;
 }
 
+// The top-level names the build writes under outDir, and so the only ones it removes before writing.
+export const OWNED = ['index.html', 'manifest.json', 'data', 'collections'];
+
 export function build(root = '.', outDir = 'site') {
   const cat = load(root);
   const problems = check(cat);
@@ -154,7 +157,8 @@ export function build(root = '.', outDir = 'site') {
   if (outDir) {
     const rel = relative(resolve(root), resolve(root, outDir));
     if (!rel || rel.startsWith('..') || isAbsolute(rel) || ['catalogue', 'scripts', 'docs', '.git', '.github'].includes(rel.split(/[\\/]/)[0])) return { problems: [`outDir ${outDir}: must be a new folder inside the repository, not ${rel || 'the repository itself'}`], files: {} };
-    rmSync(resolve(root, outDir), { recursive: true, force: true });
+    // Remove only what the build itself writes: site/ also holds site/keys/ (the signers gate's keys), never touched here.
+    for (const top of OWNED) rmSync(resolve(root, outDir, top), { recursive: true, force: true });
     for (const [p, v] of Object.entries(files)) { const f = resolve(root, outDir, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, v); }
   }
   return { problems, files };

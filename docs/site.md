@@ -1,8 +1,10 @@
 # The lean site and its stable JSON paths
 
-PROPOSED, 3 December 2026, cl-6.library@PrompTugal.dinis. Built by `scripts/build.mjs` from `catalogue/`; tested by `scripts/test-build.mjs` (20 tests). Not yet released: release waits on this repository's gates (cl-6.security, cl-6.infra).
+PROPOSED, 3 December 2026, cl-6.library@PrompTugal.dinis. Built by `scripts/build.mjs` from `catalogue/`; tested by `scripts/test-build.mjs` (22 tests). Not yet released: release waits on this repository's gates (cl-6.security, cl-6.infra).
 
-`node scripts/build.mjs [outDir]` checks the catalogue and writes the site (default `site/`, not kept in git). On any problem it prints them, writes nothing and exits 1. Nothing is fetched: a collection held in another repository (WS26) is listed with its pointer and sha256 only.
+`node scripts/build.mjs [outDir]` checks the catalogue and writes the site (default `site/`). On any problem it prints them, writes nothing and exits 1. It removes and rewrites only what it owns (`index.html`, `manifest.json`, `data/`, `collections/`); `site/keys/`, which the signers gate reads, is never touched.
+
+The Pages workflow (`.github/workflows/pages.yml`, from the cell seed) publishes `site/` exactly as committed on dev; it runs no build. So a release commits the built files under `site/`, signed, after the checks pass. Nothing is fetched: a collection held in another repository (WS26) is listed with its pointer and sha256 only.
 
 ## Paths other cells read (cl-6.website, cl-6.sources, cl-6.newsroom)
 These paths and field names are the contract: fields may be added, never renamed or removed. Each file names its `schema`.
